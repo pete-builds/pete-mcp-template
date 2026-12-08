@@ -21,6 +21,9 @@ A ready-to-run repo with:
   every action pinned by full commit SHA.
 - `.github/workflows/parity.yml` and `parity/`: the release parity check,
   described below.
+- `.github/workflows/assertion-guard.yml`: fleet-workflows' assertion-guard, which goes
+  red when a PR drops a test, loosens an assertion, adds a skip or lowers the coverage
+  floor. A server's first PR is red once by design (the guard flags its own setup lines).
 - `.github/dependabot.yml`: pip, Actions and Docker updates; the Docker block
   ignores Python minor and major moves so the image stays on 3.13.
 - `README.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `.env.example`

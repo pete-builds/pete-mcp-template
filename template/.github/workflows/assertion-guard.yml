@@ -1,0 +1,34 @@
+# assertion-guard: goes red when a PR weakens its tests (a test the runner collected before
+# and not after, a loosened assertion, an added skip, a lowered coverage floor). Shared
+# check from pete-builds/fleet-workflows, pinned by full commit SHA. There is no override:
+# a red guard is read by the reviewer, who merges past it only with a written reason.
+# Rendered by pete-mcp-template, so every new server is born with it.
+name: assertion-guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The PR head, not GitHub's synthetic merge: collect-setup then installs the
+      # dependencies of a revision the guard actually compares.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: pete-builds/fleet-workflows/assertion-guard@6ca676b50b13765d3cbb89adb456894b0bea8821 # v1.3.0
+        with:
+          # Installed the way ci.yml installs it. PYTHONPATH=$PWD/src puts each worktree's
+          # own source first (the guard runs the command inside each worktree); --no-cov
+          # because pyproject's addopts turns coverage on.
+          collect-setup: pip install -e ".[dev]"
+          collect-command: PYTHONPATH="$PWD/src" python -m pytest --collect-only -q -p no:cacheprovider --no-cov

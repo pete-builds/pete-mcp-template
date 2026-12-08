@@ -36,6 +36,7 @@ REQUIRED_FILES = [
     ".gitignore",
     ".github/workflows/ci.yml",
     ".github/workflows/parity.yml",
+    ".github/workflows/assertion-guard.yml",
     "parity/golden.yaml",
     "parity/expected.yaml",
     "parity/parity.env",
@@ -151,7 +152,7 @@ def check_workflow_yaml(root: Path) -> None:
     except ImportError:
         print("  (pyyaml unavailable, skipping workflow YAML check)")
         return
-    for name in ("ci.yml", "parity.yml"):
+    for name in ("ci.yml", "parity.yml", "assertion-guard.yml"):
         path = root / ".github" / "workflows" / name
         if not path.is_file():
             continue

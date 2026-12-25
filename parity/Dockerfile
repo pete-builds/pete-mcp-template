@@ -1,7 +1,7 @@
 # The parity client: the third container that talks to the baseline and the
 # candidate over a docker network, never over loopback. Built from the same
 # pete-mcp-template commit as the reusable workflow that runs it.
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

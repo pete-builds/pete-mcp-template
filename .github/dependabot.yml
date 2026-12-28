@@ -4,8 +4,7 @@ updates:
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
-    interval: weekly
-    day: tuesday
+    interval: monthly
     time: '09:30'
     timezone: America/New_York
   open-pull-requests-limit: 1
@@ -24,8 +23,7 @@ updates:
   # The parity client's python base image, pinned by digest.
   directory: "/parity"
   schedule:
-    interval: weekly
-    day: tuesday
+    interval: monthly
     time: '09:30'
     timezone: America/New_York
   open-pull-requests-limit: 1
